@@ -332,11 +332,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1769799857,
-        "narHash": "sha256-88IFXZ7Sa1vxbz5pty0Io5qEaMQMMUPMonLa3Ls/ss4=",
+        "lastModified": 1782220280,
+        "narHash": "sha256-thLTFbp9D5Qknmh8q/v4FRpLGphUSijT3E86cbLYTXo=",
         "owner": "nix-community",
         "repo": "naersk",
-        "rev": "9d4ed44d8b8cecdceb1d6fd76e74123d90ae6339",
+        "rev": "9aa07bb0256d300219b30622d2454e85f7f3667e",
         "type": "github"
       },
       "original": {
@@ -590,16 +590,16 @@
         "utils": "utils_3"
       },
       "locked": {
-        "lastModified": 1783983087,
-        "narHash": "sha256-uLtwpieKBTbLLDmgE4LLNljvv69i0cBRvU1WEgy09Xo=",
+        "lastModified": 1795438465,
+        "narHash": "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=",
         "owner": "agavra",
         "repo": "tuicr",
-        "rev": "ab952493a468cd44720b441b29163add0d30e118",
+        "rev": "502c435dbd1f4d4814e580eb476dad19f478cd70",
         "type": "github"
       },
       "original": {
         "owner": "agavra",
-        "ref": "v0.19.1",
+        "ref": "v0.30.0",
         "repo": "tuicr",
         "type": "github"
       }

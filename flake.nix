@@ -31,7 +31,7 @@
     noctalia.url = "github:noctalia-dev/noctalia-shell/v4.7.7";
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
 
-    tuicr.url = "github:agavra/tuicr/v0.19.1";
+    tuicr.url = "github:agavra/tuicr/v0.30.0";
     tuicr.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     fievel.url = "github:MontyTheSoftwareEngineer/fievel";
