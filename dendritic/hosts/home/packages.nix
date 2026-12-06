@@ -13,7 +13,6 @@
         noctalia
         jellyfin-ffmpeg
         lazydocker
-        pkgs-unstable.tuios
         pkgs-unstable.jellyfin-media-player
         pkgs-unstable.mattermost-desktop
         tessen

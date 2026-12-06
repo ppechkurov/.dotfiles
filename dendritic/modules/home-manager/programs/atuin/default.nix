@@ -1,12 +1,13 @@
 { self, ... }: {
   flake.modules.homeManager.atuin =
-    { osConfig, ... }:
+    { osConfig, pkgs-unstable, ... }:
     let
       ip = self.globals.wg.servers.interfaces.tun.ip;
       port = toString osConfig.services.atuin.port;
     in
     {
       programs.atuin.enable = true;
+      programs.atuin.package = pkgs-unstable.atuin;
 
       programs.atuin = {
         enableZshIntegration = true;
