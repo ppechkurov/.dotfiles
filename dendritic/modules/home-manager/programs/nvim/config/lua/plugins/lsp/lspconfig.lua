@@ -105,6 +105,7 @@ function M.config()
     'terraformls',
     'yamlls',
     'zls',
+    'tailwindcss',
     -- 'tsserver', // configured in typescript-tools
   }
 
