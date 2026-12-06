@@ -35,13 +35,6 @@ in
         wgPeer
       ];
 
-      services.udev.extraRules = ''
-        # DualShock 4 (PS4) - USB and Bluetooth
-        KERNEL=="hidraw*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="05c4", MODE="0660", TAG+="uaccess"
-        KERNEL=="hidraw*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="09cc", MODE="0660", TAG+="uaccess"
-        KERNEL=="hidraw*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0ba0", MODE="0660", TAG+="uaccess"
-      '';
-
       nixpkgs.config.allowUnfreePredicate =
         pkg:
         builtins.elem (lib.getName pkg) [
@@ -63,12 +56,6 @@ in
       networking.firewall.checkReversePath = "loose";
 
       # networking.firewall.enable = false;
-      networking.hosts = {
-        "172.18.0.100" = [
-          "login.flosum.local" # #
-          "gs.flosum.local"
-        ];
-      };
 
       networking.wg-quick.interfaces.bluevps.autostart = true;
       networking.wg-quick.interfaces.webdock.autostart = false;
