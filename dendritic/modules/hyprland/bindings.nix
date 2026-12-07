@@ -4,7 +4,7 @@
     in {
       wayland.windowManager.hyprland.settings = {
         "$mod" = "SUPER";
-        "$ipc" = "noctalia-shell ipc call";
+        "$ipc" = "noctalia msg";
 
         bindm =
           [ "$mod, mouse:272, movewindow" "$mod, mouse:273, resizewindow" ];
@@ -12,15 +12,15 @@
         bind = [
           "$mod SHIFT, E, exec, pkill Hyprland"
           "$mod SHIFT, C, exec, hyprctl reload && ${pkgs.libnotify}/bin/notify-send 'Hyprland reloaded'"
-          "$mod SHIFT, Q, exec, $ipc sessionMenu toggle"
+          "$mod SHIFT, Q, exec, $ipc panel-toggle session"
           "$mod, B, exec, ${browser}"
           "$mod, Return, exec, foot --override colors.alpha=0.10"
 
           "$mod, C, exec, tofi-calc"
           "$mod, P, exec, tofi-pass"
-          "$mod, comma, exec, $ipc launcher settings"
-          "$mod, R, exec, $ipc launcher toggle"
-          "$mod, V, exec, $ipc launcher clipboard"
+          "$mod, comma, exec, $ipc settings-open launcher"
+          "$mod, R, exec, $ipc panel-toggle launcher"
+          "$mod, V, exec, $ipc panel-toggle clipboard"
 
           "$mod Shift, T, exec, tofi-emoji"
 
@@ -62,7 +62,7 @@
             ]) 10));
 
         bindl = [
-          ",XF86AudioMute, exec, $ipc volume muteOutput"
+          ",XF86AudioMute, exec, $ipc volume-mute"
           ",XF86AudioNext, exec, $ipc media next"
           ",XF86AudioPrev, exec, $ipc media previous"
           ",XF86AudioPlay, exec, $ipc media playPause"
@@ -76,10 +76,10 @@
 
         # volume
         binde = [
-          "$mod, F11, exec, $ipc volume increase"
-          "$mod, F12, exec, $ipc volume decrease"
-          ",XF86AudioRaiseVolume, exec, $ipc volume increase"
-          ",XF86AudioLowerVolume, exec, $ipc volume decrease"
+          "$mod, F11, exec, $ipc volume-up"
+          "$mod, F12, exec, $ipc volume-down"
+          ",XF86AudioRaiseVolume, exec, $ipc volume-up"
+          ",XF86AudioLowerVolume, exec, $ipc volume-down"
         ];
       };
     };

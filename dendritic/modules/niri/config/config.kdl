@@ -217,7 +217,7 @@ spawn-at-startup "sh" "-c" "sleep 5 && exec firefox"
 // spawn-at-startup "foot" "--app-id" "foot-term_l" "--override" "colors.alpha=0.60" "sesh" "connect" "dots"
 spawn-at-startup "sesh" "connect" "dots"
 spawn-at-startup "foot" "--app-id" "foot-term_r" "--override" "colors.alpha=0.60"
-spawn-at-startup "noctalia-shell"
+spawn-at-startup "noctalia"
 spawn-at-startup "oniri" "--tiling-layout"
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
@@ -577,7 +577,7 @@ binds {
     // Mod+Ctrl+1 { move-window-to-workspace 1; }
     // Switches focus between the current and the previous workspace.
     Mod+Tab hotkey-overlay-title="Noctalia Launcher" {
-        spawn "noctalia-shell" "ipc" "call" "launcher" "toggle"
+        spawn-sh "noctalia msg panel-toggle launcher"
     }
     // The following binds move the focused window in and out of a column.
     // If the window is alone, they will consume it into the nearby column to the side.

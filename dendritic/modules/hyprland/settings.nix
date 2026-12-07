@@ -4,7 +4,7 @@
       env = [ "QT_WAYLAND_DISABLE_WINDOWDECORATION,1" ];
 
       exec-once = lib.mkDefault [
-        "noctalia-shell"
+        "noctalia"
         "[workspace 1] foot --override colors-dark.alpha=0.10"
         "[workspace 6 silent] foot --override colors-dark.alpha=0.10"
         "firefox"

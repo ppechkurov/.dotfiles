@@ -3,15 +3,7 @@
     services.greetd.enable = true;
     services.greetd.settings = {
       default_session = {
-        command = # bash
-          ''
-            ${pkgs.tuigreet}/bin/tuigreet \
-              --time \
-              --remember \
-              --remember-session \
-              --cmd niri-session \
-              --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions
-          '';
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd niri-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
       };
     };
 

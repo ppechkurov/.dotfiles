@@ -6,13 +6,13 @@
       general = {
         # after_sleep_cmd = "hyprctl dispatch dpms on";
         ignore_dbus_inhibit = false;
-        lock_cmd = "noctalia-shell ipc call sessionMenu lock";
+        lock_cmd = "noctalia msg session lock";
       };
 
       listener = lib.mkDefault [
         {
           timeout = 300;
-          on-timeout = "noctalia-shell ipc call sessionMenu lock";
+          on-timeout = "noctalia msg session lock";
           # on-timeout = "${pkgs.hyprlock}/bin/hyprlock";
         }
         {

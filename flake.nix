@@ -1,6 +1,13 @@
 {
   description = "My NixOS config flake";
 
+  nixConfig = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
@@ -22,8 +29,8 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
-    noctalia.url = "github:noctalia-dev/noctalia-shell/v4.7.7";
-    noctalia.inputs.nixpkgs.url = "github:NixOS/nixpkgs/da5ad661ba4e5ef59ba743f0d112cbc30e474f32";
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    # noctalia.inputs.nixpkgs.url = "nixpkgs";
 
     tuicr.url = "github:agavra/tuicr/v0.30.0";
     tuicr.inputs.nixpkgs.follows = "nixpkgs-unstable";

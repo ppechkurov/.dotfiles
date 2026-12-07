@@ -26,7 +26,6 @@ in
         greetd
         home-manager # The actual HM module
         hyprland
-        incus
         niri
         ns
         pass
