@@ -39,7 +39,7 @@ return {
       sh = { 'shfmt' },
       sql = { 'sql_formatter' },
       terraform = { 'tofu_fmt' },
-      templ = { 'templ' },
+      templ = { 'templ', 'injected' },
       -- typescript = { 'biome' },
       typescript = { 'prettierd' },
       zig = { 'zigfmt' },
