@@ -13,7 +13,6 @@
       let
         system = pkgs.stdenv.hostPlatform.system;
         noctalia = inputs.noctalia.packages.${system}.default;
-        jira = inputs.jira.packages.${system}.default;
       in
       with pkgs;
       [
@@ -22,7 +21,6 @@
         docker-credential-helpers
         gcc
         git-crypt
-        jira
         lazydocker
         noctalia
         nodejs_24

@@ -3,7 +3,7 @@
     programs.vicinae = {
       enable = true;
       package = pkgs-unstable.vicinae;
-      useLayerShell = true;
+      settings.launcher_window.layer_shell.enabled = true;
       systemd = {
         enable = true;
         autoStart = true;

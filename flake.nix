@@ -2,25 +2,19 @@
   description = "My NixOS config flake";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
-    agenix.inputs.darwin.follows = "";
 
     minimal-tmux.url = "github:niksingh710/minimal-tmux-status";
 
-    mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     mailserver.inputs.nixpkgs.follows = "nixpkgs";
-
-    jira.url = "git+ssh://git@github.com/ppechkurov/jira.git";
-    jira.type = "git";
-    jira.ref = "refs/tags/v0.0.6";
-    jira.inputs.nixpkgs.follows = "nixpkgs";
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -29,7 +23,7 @@
     import-tree.url = "github:vic/import-tree";
 
     noctalia.url = "github:noctalia-dev/noctalia-shell/v4.7.7";
-    noctalia.inputs.nixpkgs.follows = "nixpkgs";
+    noctalia.inputs.nixpkgs.url = "github:NixOS/nixpkgs/da5ad661ba4e5ef59ba743f0d112cbc30e474f32";
 
     tuicr.url = "github:agavra/tuicr/v0.30.0";
     tuicr.inputs.nixpkgs.follows = "nixpkgs-unstable";

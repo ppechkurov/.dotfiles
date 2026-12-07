@@ -36,6 +36,7 @@ in
           screenshots
           sesh
           tofi
+          tuios
           vicinae
           work
           xdg

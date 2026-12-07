@@ -1,5 +1,6 @@
 {
   flake.modules.homeManager.gtk = { pkgs, ... }: {
+    home.pointerCursor.enable = true;
     home.pointerCursor = {
       gtk.enable = true;
       package = pkgs.simp1e-cursors;

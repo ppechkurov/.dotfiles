@@ -34,6 +34,7 @@ in
         sqlmux
         taws
         tuicr
+        tuios
         vi-sql
         wgPeer
       ];

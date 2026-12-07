@@ -3,6 +3,7 @@
     home.packages = with pkgs; [ ripgrep ];
 
     programs.fzf.enable = true;
+    programs.fzf.historyWidget.command = ""; # using atuin here
     programs.fzf = {
       defaultCommand = "rg --files --hidden --glob '!.git'";
       defaultOptions = [
