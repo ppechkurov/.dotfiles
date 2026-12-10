@@ -1,0 +1,180 @@
+// Gram keymap
+//
+// Migrated from Neovim (LazyVim-style config).
+// For information on binding keys, see the Gram
+// documentation: gram://docs/key-bindings
+//
+// Leadership: Space. Space is disabled as a bare motion so it behaves
+// like a Neovim <leader>; ambiguous prefixes wait ~1s.
+[
+  // j/k move by display line, like `gj`/`gk` in Neovim.
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      "j": ["vim::Down", { "display_lines": true }],
+      "k": ["vim::Up", { "display_lines": true }]
+    }
+  },
+  // Visual arrows also move by display line (Neovim: n/x mapped Up/Down to gk/gj).
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "up": ["vim::Up", { "display_lines": true }],
+      "down": ["vim::Down", { "display_lines": true }]
+    }
+  },
+  // Leader mappings (Space).
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      // Disable Space-as-motion so it can act purely as leader.
+      "space": null,
+
+      // Quit / write / buffers
+      "space q": "gram::Quit",
+      "space w": "workspace::Save",
+      "space b c": "pane::CloseActiveItem",
+      "space b o": "pane::CloseOtherItems",
+
+      // Tabs
+      "space t n": "workspace::NewFile",
+      "space t o": "workspace::CloseInactiveTabsAndPanes",
+      "space t h": "pane::SwapItemLeft",
+      "space t l": "pane::SwapItemRight",
+
+      // Find
+      "space space": "tab_switcher::ToggleAll",
+      "space /": "pane::DeploySearch",
+      "space e": "project_panel::ToggleFocus",
+      "space a": "outline::Toggle",
+      "space f f": "file_finder::Toggle",
+      "space f shift-f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f shift-g": "pane::DeploySearch",
+      "space f d": "diagnostics::DeployCurrentFile",
+      "space f shift-d": "diagnostics::Deploy",
+      "space f p": "projects::OpenRecent",
+      "space f h": "docs_search::Toggle",
+      "space f k": "gram::OpenKeymap",
+      "space f s": "outline::Toggle",
+
+      // Git
+      "space g b": "git::Branch",
+      "space g c": "git::ShowHistory",
+      "space g j": "editor::GoToHunk",
+      "space g k": "editor::GoToPreviousHunk",
+      "space g r": "git::Restore",
+      "space g l": "git::Blame",
+      "space g s": "git::StageAndNext",
+      "space g u": "git::UnstageAndNext",
+      "space g d": "git::Diff",
+      "space g y": "editor::CopyPermalinkToLine",
+      "space g shift-y": "editor::OpenPermalinkToLine",
+
+      // Code / LSP
+      "space c f": "editor::Format",
+      "space c h": "editor::ToggleInlayHints",
+      "space c q": "diagnostics::Deploy",
+
+      // Debug
+      "space d": "editor::ToggleBreakpoint",
+      "space shift-b": "editor::EditLogBreakpoint",
+
+      // Windows / misc
+      "space n p": "workspace::ToggleCenteredLayout",
+
+      // Diffview replacements
+      "space v v": "git::FileHistory",
+      "space v h": "git::ShowHistory",
+      "space v o": "git::OpenModifiedFiles",
+      "space v c": "pane::CloseActiveItem",
+      "space d f": "git::Diff"
+    }
+  },
+  // Normal-mode-only: arrows resize panes; n/N center the screen; <C-W>d diagnostic hover.
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "left": "vim::ResizePaneLeft",
+      "right": "vim::ResizePaneRight",
+      "up": "vim::ResizePaneUp",
+      "down": "vim::ResizePaneDown",
+      "n": ["workspace::SendKeystrokes", "n z z"],
+      "shift-n": ["workspace::SendKeystrokes", "shift-n z z"],
+      "ctrl-w d": "editor::Hover"
+    }
+  },
+  // Move lines with Alt-j/Alt-k (normal, visual, insert).
+  {
+    "context": "vim_mode == normal",
+    "bindings": {
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp"
+    }
+  },
+  {
+    "context": "vim_mode == visual",
+    "bindings": {
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+      "ctrl-space": "editor::ShowCompletions"
+    }
+  },
+  // Debugger keys (closer to the Neovim F-key layout than Gram's defaults).
+  {
+    "bindings": {
+      "f1": "debugger::StepInto",
+      "f2": "debugger::StepOver",
+      "f3": "debugger::StepOut",
+      "f5": "debugger::Continue",
+      "f6": "editor::ToggleBreakpoint",
+      "f7": "debug_panel::Toggle"
+    }
+  },
+  // Markdown preview scrolling.
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "k": "markdown::ScrollUp"
+    }
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "j": "markdown::ScrollDown"
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Neovim bindings with no direct Gram equivalent (kept for reference).
+  //
+  //   <leader>:        Telescope command history       (closest: command_palette::Toggle)
+  //   <leader>f.       Telescope oldfiles
+  //   <leader>fr       Telescope resume
+  //   <leader>fq       Telescope quickfix
+  //   <leader>cl       CodeLens action
+  //   <leader>gp       gitsigns preview hunk inline
+  //   <leader>gR       gitsigns reset buffer
+  //   <leader>tN       duplicate current file in a new tab (closest: pane::SplitRight)
+  //
+  //   Rest / Hurl:     <leader>rr, <leader>rl, <leader>re, <leader>A, <leader>a,
+  //                    <leader>te, <leader>tm, <leader>tv, <leader>h
+  //   Triforce:        <leader>tp
+  //   Resession:       <leader>ss, <leader>ls, <leader>sd (Gram restores sessions)
+  //   Agentic:         <C-\>, <C-'>, <C-,>, <A-i>r, <leader>ad, <leader>aD
+  //   Flash:           <m-s>, S, r (operator), R, <c-s>
+  //   Todo comments:   [t, ]t, <leader>ft, <leader>fT
+  //   Harpoon / Oil:   buffer-local maps, no direct equivalent
+  //
+  // Notes:
+  //   - `:noh` has no Gram action; Escape keeps the default cancel behavior.
+  //   - LSP defaults in Gram already cover gra/gri/grn/grr as g r a / g r i / g r n / g r r.
+  // ---------------------------------------------------------------------------
+]

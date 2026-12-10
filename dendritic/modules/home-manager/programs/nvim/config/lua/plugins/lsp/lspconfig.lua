@@ -9,8 +9,8 @@ local M = {
 local function lsp_keymaps(bufnr)
   local opts = { noremap = true, silent = true }
   local keymap = vim.api.nvim_buf_set_keymap
-  -- gD is the default mapping for go to first occurence of a word under the cursor
   keymap(bufnr, 'n', 'gd', '<cmd>Telescope lsp_definitions<CR>', opts)
+  keymap(bufnr, 'n', 'gD', '<cmd>Telescope lsp_definitions jump_type=vsplit<CR>', opts)
   keymap(bufnr, 'n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
 end
 

@@ -1,0 +1,51 @@
+// Gram settings
+//
+// For information on how to configure Gram, see the Gram
+// documentation: gram://docs/configuring-gram
+//
+// To see all of Gram's default settings without changing your
+// custom settings, run `gram: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "diagnostics": {
+    "inline": {
+      "enabled": true,
+    },
+  },
+  "lsp_document_colors": "border",
+  "inlay_hints": {
+    "show_background": true,
+    "enabled": true,
+  },
+  "completion_menu_item_kind": "symbol",
+  "indent_guides": {
+    "background_coloring": "disabled",
+    "coloring": "indent_aware",
+    "active_line_width": 1,
+  },
+  "tab_size": 2,
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 8,
+  "horizontal_scroll_margin": 8,
+  "show_wrap_guides": true,
+  "wrap_guides": [80, 100, 120],
+  "smooth_cursor": {
+    "enabled": true,
+  },
+  "buffer_font_weight": 300.0,
+  "buffer_line_height": "standard",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "base_keymap": "Minimal",
+  "vim_mode": true,
+  "icon_theme": {
+    "mode": "dark",
+    "light": "Gram (Default)",
+    "dark": "Gram (Default)",
+  },
+  "ui_font_size": 14,
+  "buffer_font_size": 18.0,
+  "theme": "Gruvbox Material Hard",
+  "scrollbar": {
+    "axes": { "horizontal": false },
+  },
+}

@@ -1,12 +1,16 @@
 { inputs, ... }: {
-  flake.modules.homeManager.tmux = { pkgs, ... }:
+  flake.modules.homeManager.tmux =
+    { pkgs, pkgs-unstable, ... }:
     let
-      tmux-sessionizer = pkgs.writeShellScriptBin "tmux-sessionizer"
-        (builtins.readFile ./scripts/tmux-sessionizer.sh);
-    in {
+      tmux-sessionizer = pkgs.writeShellScriptBin "tmux-sessionizer" (
+        builtins.readFile ./scripts/tmux-sessionizer.sh
+      );
+    in
+    {
       home.packages = [ tmux-sessionizer ];
 
       programs.tmux.enable = true;
+      programs.tmux.package = pkgs-unstable.tmux;
       programs.tmux = {
         baseIndex = 1;
         clock24 = true;
@@ -26,8 +30,7 @@
             '';
           }
           {
-            plugin =
-              inputs.minimal-tmux.packages.${pkgs.stdenv.hostPlatform.system}.default;
+            plugin = inputs.minimal-tmux.packages.${pkgs.stdenv.hostPlatform.system}.default;
             extraConfig = ''
               set -g @minimal-tmux-status-right "#[bg=default,fg=default,bold] #S  "
             '';

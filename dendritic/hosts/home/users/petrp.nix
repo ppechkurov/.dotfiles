@@ -12,6 +12,7 @@ in
         firefox
         gh
         gpg
+        gram
         gtk
         home # home it's a hostname in this case
         hyprland
