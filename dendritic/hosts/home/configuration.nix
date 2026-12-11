@@ -30,7 +30,6 @@ in
         printers
         sound
         steam
-        taws
         tuicr
         wgPeer
       ];
