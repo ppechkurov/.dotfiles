@@ -1,0 +1,119 @@
+[bar.default]
+end = [
+  "network_rx",
+  "network_tx",
+  "spacer_5",
+  "cpu",
+  "ram",
+  "spacer_3",
+  "notifications",
+  "clipboard",
+  "network",
+  "bluetooth",
+  "volume",
+  "brightness",
+  "battery",
+  "control-center",
+  "session",
+  "keyboard_layout",
+]
+font_family = "JetBrainsMono NF"
+margin_ends = 10
+start = ["workspaces", "spacer_2", "tray", "spacer_4", "sysmon"]
+
+[calendar]
+enabled = true
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+pre_action_fade_seconds = 5
+
+[idle.behavior.lock]
+action = "lock"
+enabled = true
+timeout = 300.0
+
+[idle.behavior.lock-and-suspend]
+action = "lock_and_suspend"
+enabled = false
+timeout = 900.0
+
+[idle.behavior.screen-off]
+action = "screen_off"
+enabled = true
+timeout = 660.0
+
+[lockscreen]
+blurred_desktop = true
+fingerprint = false
+grace_period_seconds = 10
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+
+[nightlight]
+enabled = true
+
+[osd.kinds]
+bluetooth = false
+brightness = false
+keyboard_backlight = false
+media = false
+
+[shell]
+font_family = "JetBrainsMono NF"
+lang = "en"
+settings_expand_all_groups = true
+telemetry_enabled = true
+
+[shell.keyboard_layout.custom_labels]
+"English (Dvorak)" = "US"
+
+[theme]
+builtin = "Gruvbox"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+builtin_ids = ["btop"]
+
+[weather]
+enabled = false
+
+[widget.clock]
+format = "{:%a %d %b, %H:%M:%S}"
+timezone = "Europe/Minsk"
+
+[widget.cpu]
+label_min_width = 25
+
+[widget.network_rx]
+label_min_width = 10
+network_speed_compact = true
+
+[widget.network_tx]
+label_min_width = 30
+network_speed_compact = true
+
+[widget.spacer_2]
+type = "spacer"
+
+[widget.spacer_3]
+type = "spacer"
+
+[widget.spacer_4]
+type = "spacer"
+
+[widget.spacer_5]
+type = "spacer"
+
+[widget.sysmon]
+stat = "disk_free"
+
+[widget.workspaces]
+hide_when_empty = true
+style = "focus_hint"
+
