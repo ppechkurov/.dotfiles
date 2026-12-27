@@ -142,6 +142,100 @@ return {
       },
     }
 
+    -- Executables at the workspace root and one level down (shell/shell,
+    -- main, a.out, ...); "Paste path..." covers anything else.
+    local function select_executable(cwd, cb)
+      local candidates = {}
+      for _, pattern in ipairs({ '/*', '/*/*' }) do
+        for _, path in ipairs(vim.fn.glob(cwd .. pattern, false, true)) do
+          if vim.fn.isdirectory(path) == 0 and vim.fn.executable(path) == 1 then
+            candidates[#candidates + 1] = path
+          end
+        end
+      end
+      table.insert(candidates, 1, 'Paste path...')
+      vim.ui.select(candidates, {
+        prompt = 'Select executable',
+        kind = 'file',
+      }, function(item)
+        if item == 'Paste path...' then
+          local typed = vim.fn.input('Path to binary: ')
+          cb(typed ~= '' and typed or nil)
+        else
+          cb(item)
+        end
+      end)
+    end
+
+    dap.configurations.c = {
+      {
+        name = 'Run Program',
+        type = 'gdb',
+        request = 'launch',
+        program = function()
+          local co = coroutine.running()
+          if co then
+            local resume = vim.schedule_wrap(function(item)
+              coroutine.resume(co, item)
+            end)
+            select_executable(vim.fn.getcwd(), resume)
+            return coroutine.yield()
+          end
+        end,
+        cwd = '${workspaceFolder}',
+        stopOnEntry = false,
+        args = function()
+          return splitStr(vim.fn.input('Args: '))
+        end,
+      },
+      {
+        name = 'Run Program (stdin from prompt)',
+        type = 'gdb',
+        request = 'launch',
+        -- Launch through sh so the program's stdin comes from a file:
+        -- DAP gives the inferior EOF on stdin and gdb implements no
+        -- runInTerminal, so `exec "$0" < "$1"` is the whole trick.
+        -- $0 = picked binary, $1 = input file written from the prompt
+        -- below, so F5 asks for stdin and launches in one go.
+        program = '/bin/sh',
+        args = function()
+          local co = coroutine.running()
+          if co then
+            local resume = vim.schedule_wrap(function(item)
+              coroutine.resume(co, item)
+            end)
+            local input_path = vim.fn.getcwd() .. '/.debug-stdin'
+            select_executable(vim.fn.getcwd(), function(picked)
+              if not picked then
+                resume(nil)
+                return
+              end
+              -- Offer last run's input as the default; type \n for newline.
+              local previous = ''
+              local old = io.open(input_path, 'r')
+              if old then
+                previous = old:read('*a') or ''
+                old:close()
+                previous = previous:gsub('\n', '\\n')
+              end
+              local typed = vim.fn.input('stdin: ', previous)
+              -- parens: gsub returns (string, count); write() would
+              -- append the count as a second argument without them.
+              local out = io.open(input_path, 'w')
+              out:write((typed:gsub('\\n', '\n')))
+              out:close()
+              resume({ '-c', 'exec "$0" < "$1"', picked, input_path })
+            end)
+            return coroutine.yield()
+          end
+        end,
+        cwd = '${workspaceFolder}',
+        -- Entry stop would land in /bin/sh, not your code: leave it off,
+        -- <leader>d breakpoints are the real stops (they resolve after
+        -- the exec, verified live).
+      },
+    }
+
     -- Input terminal ({buf, job}) of the previous run, if still around.
     -- Placeholder buffer shown in the dap-ui slot before the first run.
     local input_term = nil

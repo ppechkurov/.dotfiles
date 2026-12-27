@@ -99,6 +99,7 @@ function M.config()
     'marksman',
     'nil_ls',
     'ols',
+    'roc',
     'rust_analyzer',
     'templ',
     'templ',

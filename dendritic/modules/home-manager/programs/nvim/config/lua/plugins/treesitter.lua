@@ -32,6 +32,21 @@ return {
         end
       end,
     })
+
+    vim.api.nvim_create_autocmd('User', {
+      pattern = 'TSUpdate',
+      group = group,
+      callback = function()
+        require('nvim-treesitter.parsers').roc = {
+          install_info = {
+            url = 'https://github.com/faldor20/tree-sitter-roc',
+            revision = 'dbff3e8d78c7c2defd727188466fc91d4ee61ca8',
+            queries = 'queries-generated/neovim/queries',
+          },
+          tier = 3,
+        }
+      end,
+    })
   end,
   config = function()
     require('nvim-treesitter').setup()
@@ -53,6 +68,7 @@ return {
       'nix',
       'query',
       'regex',
+      'roc',
       'sql',
       'terraform',
       'toml',

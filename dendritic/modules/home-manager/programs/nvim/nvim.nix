@@ -25,6 +25,7 @@
         nixfmt
         prettierd
         ripgrep
+        roc
         shfmt
         sql-formatter
         stylua
